@@ -64,4 +64,10 @@ public class AppointmentController {
         AppointmentResponseDto cancelled = appointmentService.cancelAppointment(id);
         return ResponseEntity.ok(cancelled);
     }
+
+    @PatchMapping("/{id}/complete")
+    public ResponseEntity<AppointmentResponseDto> completeAppointment(@PathVariable Long id) {
+        AppointmentResponseDto completed = appointmentService.completeAppointment(id);
+        return ResponseEntity.ok(completed);
+    }
 }

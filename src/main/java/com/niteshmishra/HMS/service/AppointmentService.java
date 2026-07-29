@@ -14,4 +14,5 @@ public interface AppointmentService {
     List<AppointmentResponseDto> getAppointmentsByPatient(Long patientId);
     AppointmentResponseDto rescheduleAppointment(Long id, AppointmentRequestDto requestDto);
     AppointmentResponseDto cancelAppointment(Long id);
+    AppointmentResponseDto completeAppointment(Long id);
 }

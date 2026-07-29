@@ -123,6 +123,17 @@ public class AppointmentServiceImpl implements AppointmentService {
         return mapToResponseDto(updated);
     }
 
+    @Override
+    @Transactional
+    public AppointmentResponseDto completeAppointment(Long id) {
+        Appointment appointment = appointmentRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Appointment not found with id: " + id));
+
+        appointment.setStatus(AppointmentStatus.COMPLETED);
+        Appointment updated = appointmentRepository.save(appointment);
+        return mapToResponseDto(updated);
+    }
+
     // --- The core business rule, extracted into its own method ---
 
     private void checkDoctorAvailability(Long doctorId, LocalDateTime requestedTime, Long excludeAppointmentId) {
