@@ -15,6 +15,8 @@ import com.niteshmishra.HMS.service.AppointmentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.niteshmishra.HMS.event.AppointmentBookedEvent;
+import org.springframework.context.ApplicationEventPublisher;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -26,6 +28,7 @@ public class AppointmentServiceImpl implements AppointmentService {
     private final AppointmentRepository appointmentRepository;
     private final PatientRepository patientRepository;
     private final DoctorRepository doctorRepository;
+    private final ApplicationEventPublisher eventPublisher;
 
     private static final long BUFFER_MINUTES = 30;
 
@@ -52,6 +55,7 @@ public class AppointmentServiceImpl implements AppointmentService {
                 .build();
 
         Appointment saved = appointmentRepository.save(appointment);
+        eventPublisher.publishEvent(new AppointmentBookedEvent(this, saved, false));
         return mapToResponseDto(saved);
     }
 
@@ -61,6 +65,7 @@ public class AppointmentServiceImpl implements AppointmentService {
                 .orElseThrow(() -> new ResourceNotFoundException("Appointment not found with id: " + id));
         return mapToResponseDto(appointment);
     }
+
 
     @Override
     public List<AppointmentResponseDto> getAllAppointments() {
@@ -103,6 +108,7 @@ public class AppointmentServiceImpl implements AppointmentService {
         appointment.setStatus(AppointmentStatus.RESCHEDULED);
 
         Appointment updated = appointmentRepository.save(appointment);
+        eventPublisher.publishEvent(new AppointmentBookedEvent(this, updated, true));
         return mapToResponseDto(updated);
     }
 
