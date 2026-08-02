@@ -1,0 +1,51 @@
+select {
+    flex: 1;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    background-color: white;
+}
+
+select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-scheduled {
+    background-color: #DBEAFE;
+    color: var(--color-secondary);
+}
+
+.status-rescheduled {
+    background-color: #FEF3C7;
+    color: var(--color-warning);
+}
+
+.status-completed {
+    background-color: #DCFCE7;
+    color: var(--color-success);
+}
+
+.status-cancelled {
+    background-color: #FEE2E2;
+    color: var(--color-danger);
+}
+
+.action-buttons {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.no-actions {
+    color: var(--color-text-secondary);
+}

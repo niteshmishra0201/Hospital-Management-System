@@ -1,0 +1,37 @@
+:root {
+    /* Primary brand colors */
+    --color-primary: #0F766E;
+    --color-primary-hover: #0B5B54;
+    --color-secondary: #3B82F6;
+
+    /* Status colors */
+    --color-success: #16A34A;
+    --color-warning: #D97706;
+    --color-danger: #DC2626;
+
+    /* Backgrounds */
+    --color-background: #F8FAFC;
+    --color-surface: #FFFFFF;
+
+    /* Text */
+    --color-text-primary: #1E293B;
+    --color-text-secondary: #64748B;
+
+    /* Borders */
+    --color-border: #E2E8F0;
+
+    /* Spacing scale — used instead of random pixel values everywhere */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* Border radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+
+    /* Font */
+    --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}

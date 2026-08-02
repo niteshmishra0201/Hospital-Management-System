@@ -1,0 +1,14 @@
+[33m869a18b[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;33mtag: [m[1;33mv1.0.0[m[33m, [m[1;31morigin/main[m[33m)[m Phase 7: JWT authentication and role-based authorization
+[33m64a86ff[m created security config , added password hashing into it
+[33m28aab39[m Phase-6 completes , Global error and exception handling
+[33m17cd9b5[m started phase-6 with Global Error handling and created a DTO for error handling
+[33mdcd0b73[m  Phase-5 billing , with Notification completed
+[33m0d45870[m Phase-4 async , Notification , resheduling Done
+[33m249838a[m Phase 3: Appointment module with doctor conflict prevention, reschedule, and cancel
+[33m5ae55ee[m Phase 2: Doctor module with specialization filter and pagination
+[33m7c03f33[m service
+[33m4754507[m Created requestDTO and responseDto for doctor entity
+[33m4b22ec4[m Created DoctorRepository , added pagination
+[33mfe59e86[m created Doctor Entity
+[33m43efd58[m Phase 1: Patient module with medical records (OneToMany relationship)
+[33m4b57dd1[m Initialize the Project and Created a patient entitty with patient repo
